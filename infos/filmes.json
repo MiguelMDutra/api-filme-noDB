@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nome": "jurassic park 1",
+        "diretor": "aurudo da silva",
+        "ano": 1999
+    },
+    {
+        "id": 2,
+        "nome": "jurassic park 2",
+        "diretor": "aurudo da silva",
+        "ano": 1999
+    },
+    {
+        "id": 3,
+        "nome": "jurassic park 3",
+        "diretor": "aurudo da silva",
+        "ano": 1999
+    }
+]
