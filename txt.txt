@@ -1,0 +1,37 @@
+static postFilme(req, res) {
+    const { nome, diretor, ano, nota } = req.body;
+    const id = Math.random().toFixed(0) * 10000000 + 1;
+
+    const filmeAdicionado = {
+      id,
+      nome,
+      diretor,
+      ano,
+      nota,
+      notaTotal: 0,
+      notaMedia: 0,
+      numeroDeAvaliacoes: 0,
+    };
+
+    if (nota !== undefined && nota > 0 && nota <= 10) {
+      filmeAdicionado.numeroDeAvaliacoes++;
+      filmeAdicionado.notaTotal += nota;
+    } else {
+      filmeAdicionado.numeroDeAvaliacoes += 0;
+      filmeAdicionado.notaTotal += 0;
+    }
+    if (filmeAdicionado.numeroDeAvaliacoes === 0) {
+      filmeAdicionado.notaMedia = 0;
+    } else {
+      filmeAdicionado.notaMedia =
+        filmeAdicionado.notaTotal / filmeAdicionado.numeroDeAvaliacoes;
+    }
+
+    if (id === Controller.buscaFilmeId(id)) {
+      id = Math.random().toFixed(0) * 10000000 + 1;
+    }
+
+    filmes.push(filmeAdicionado);
+    fs.writeFileSync("./filmes.json", JSON.stringify(filmes));
+    res.status(201).json(filmeAdicionado);
+  }
