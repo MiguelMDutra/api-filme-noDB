@@ -1,1 +1,38 @@
-[{"id":1,"nome":"jurassic park 1","diretor":"aurudo da silva","ano":1999},{"id":2,"nome":"jurassic park 2","diretor":"aurudo da silva","ano":1999},{"id":3,"nome":"jurassic park 3","diretor":"aurudo da silva","ano":1999},{"id":10001,"nome":"fnaf hur hur hur hur","diretor":"sigmolius cornelius","nota":10,"notaTotal":10,"notaMedia":10,"numeroDeAvaliacoes":1},{"id":10000,"nome":"fnaf hur hur hur hur","diretor":"sigmolius cornelius","nota":10,"notaTotal":10,"notaMedia":10,"numeroDeAvaliacoes":1},{"id":"1986","nome":"corra","diretor":"sigmolius cornelius","nota":10,"notaTotal":10,"notaMedia":10,"numeroDeAvaliacoes":1}]
+[
+  {
+    "id": "2140",
+    "nome": "crash bandicoot o filme",
+    "diretor": "miguel sigma",
+    "ano": 2026,
+    "nota": 10,
+    "genero": "aventura",
+    "notaTotal": 20,
+    "notaMedia": "10.00",
+    "numeroDeAvaliacoes": 2,
+    "numeroDeReviews": 1
+  },
+  {
+    "id": "5511",
+    "nome": "show da taylor swift",
+    "diretor": "taylor swift",
+    "ano": 2025,
+    "nota": 0,
+    "genero": "terror psicologico",
+    "notaTotal": "0.00",
+    "notaMedia": "0.00",
+    "numeroDeAvaliacoes": 1,
+    "numeroDeReviews": 0
+  },
+  {
+    "id": "1533",
+    "nome": "show da taylor swift",
+    "diretor": "taylor swift",
+    "ano": 2025,
+    "nota": 0,
+    "genero": "terror psicologico",
+    "notaTotal": 10,
+    "notaMedia": "5.00",
+    "numeroDeAvaliacoes": 2,
+    "numeroDeReviews": 1
+  }
+]

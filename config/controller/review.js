@@ -1,62 +1,102 @@
 import fs from "fs";
 import Controller from "./controller.js";
-let reviewsJson = JSON.parse(fs.readFileSync("../infos/reviews.json", "utf-8"));
-let filmes = JSON.parse(fs.readFileSync("../infos/filmes.json", "utf-8"));
+import ReqIncorreta from "../erros/reqIncorreta.js";
+import Erro404 from "../erros/erro404.js";
 
-class reviews {
-  static buscaFilmeId(id) {
-    return filmes.findIndex((filme) => filme.id === Number(id));
+let reviewsJson =
+  JSON.parse(fs.readFileSync("./infos/reviews.json", "utf-8")) || [];
+let filmes = JSON.parse(fs.readFileSync("./infos/filmes.json", "utf-8"));
+
+class reviews extends Controller {
+  static buscaReviewId(id) {
+    return reviewsJson.findIndex((review) => review.id === id);
   }
-  static buscaNome(nome) {
-    return filmes.filter((filme) => filme.nome == nome);
+  static buscaReviewIdFilme(idFilme) {
+    return reviewsJson.filter((review) => review.idFilme === idFilme);
   }
 
   static getReview(req, res, next) {
+    console.log("RODANDO GETREVIEW");
+
     try {
-      if (filmes) {
-        res.status(200).json(filmes);
-      }
+      console.log(reviewsJson);
+
+      res.status(200).json(reviewsJson);
+    } catch (error) {
+      next(error);
+    }
+  }
+  static getReviewNome(req, res, next) {
+    try {
+      const name = Controller.buscaNome(req.params.nome);
+      console.log(name);
+
+      const reviewsFilme = reviews.buscaReviewIdFilme(name[0].id);
+      res.status(200).json(reviewsFilme);
     } catch (error) {
       next(error);
     }
   }
 
-  static postReviwesId(req, res) {
-    const nome = Controller.buscaNome(req.params.nome);
+  static postReviewsId(req, res, next) {
+    try {
+      const index = Controller.buscaFilmeId(req.params.id);
 
-    const { review, nota } = req.body;
-    const indexFilme = reviews.buscaFilmeId(id);
-
-    if (reviews.buscaFilmeId(id) !== -1) {
-      if (nota > 10 || nota < 0) {
-        return res.status(400).json({
-          message: `${nota} não pode ser aceita no site. Só é aceito numeros de 0 a 10.`,
-        });
-      }
-
+      let { review, nota } = req.body;
       const reviewFeita = {
-        id: reviewsJson.length + 1,
-        idFilme: filmes[indexFilme].id,
-        review,
-        nota,
-        notaTotal: filmes[indexFilme].notaTotal,
-        notaMedia: filmes[indexFilme].notaMedia,
-        numeroDeAvaliacoes: filmes[indexFilme].numeroDeAvaliacoes,
+        id: (Math.random() * 10000).toFixed(0),
+        idFilme: filmes[index].id,
+        nomeFilme: filmes[index].nome,
+        review: review,
+        nota: Number(nota).toFixed(2),
       };
+      filmes[index].notaTotal =
+        (Number(filmes[index].notaTotal) || 0) + Number(reviewFeita.nota);
+      filmes[index].numeroDeAvaliacoes =
+        (filmes[index].numeroDeAvaliacoes || 0) + 1;
 
-      if (nota !== undefined || review.length > 0) {
-        res.status(201).json({ message: `Você postou uma review!` });
-        filmes[indexFilme].notaTotal += review.nota;
-        filmes[indexFilme].numeroDeAvaliacoes++;
-        filmes[indexFilme].notaMedia =
-          filmes[indexFilme].notaTotal / filmes[indexFilme].numeroDeAvaliacoes;
-        reviewsJson.push(reviewFeita);
-        fs.writeFileSync("../infos/reviews.json", JSON.stringify(reviewsJson));
-      } else {
-        res.status(400).json({ message: `Seu comentário não foi aceito...` });
-      }
-    } else {
-      res.status(400).json({ message: `Filme não encontrado...` });
+      filmes[index].notaMedia = (
+        filmes[index].notaTotal / filmes[index].numeroDeAvaliacoes
+      ).toFixed(2);
+      filmes[index].numeroDeReviews = (filmes[index].numeroDeReviews || 0) + 1;
+
+      fs.writeFileSync("./infos/filmes.json", JSON.stringify(filmes, null, 2));
+
+      reviewsJson.push(reviewFeita);
+      fs.writeFileSync(
+        "./infos/reviews.json",
+        JSON.stringify(reviewsJson, null, 2),
+      );
+      res.status(200).send("feito!");
+    } catch (erro) {
+      console.log(`erro real ${erro}`);
+      next(new ReqIncorreta("erro inesperado"));
+    }
+  }
+
+  static deleteReview(req, res, next) {
+    try {
+      const index = reviews.buscaReviewId(req.params.id);
+      reviewsJson.splice(index, 1);
+      fs.writeFileSync(
+        "./infos/reviews.json",
+        JSON.stringify(reviewsJson, null, 2),
+      );
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  }
+  static putReview(req, res, next) {
+    try {
+      const index = reviews.buscaReviewId(req.params.id);
+      let { review, nota } = req.body;
+      ((reviewsJson[index].review = review), (reviewsJson[index].nota = nota));
+      res.status(200).send("atualização concluida!");
+    } catch (error) {
+      next(ErroBase("erro inesperado"));
     }
   }
 }
+
+export default reviews;

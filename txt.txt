@@ -35,3 +35,27 @@ static postFilme(req, res) {
     fs.writeFileSync("./filmes.json", JSON.stringify(filmes));
     res.status(201).json(filmeAdicionado);
   }
+
+
+  [
+    {
+        "id": "6297",
+        "idFilme": "1986",
+        "review": "acabei correndo e não vi o filme",
+        "nota": 0
+    },
+    {
+        "id": "7428",
+        "idFilme": "7785",
+        "nomeFilme": "crash bandicoot o filme",
+        "review": "amo crash",
+        "nota": 10
+    },
+    {
+        "id": "7488",
+        "idFilme": 3,
+        "nomeFilme": "jurassic park 3",
+        "review": "meu filme preferido... espinossauro pré nerf era cabuloso d!",
+        "nota": "10.00"
+    }
+]
